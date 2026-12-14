@@ -1,5 +1,6 @@
 ---
 title: "About credibleDEV"
+seoTitle: "About Adam Whiles"
 layout: "about"
 description: "Who writes credibleDEV and why: practical, tested guides on Linux, Proxmox home labs, Microsoft Intune and PowerShell."
 ---

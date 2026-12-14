@@ -7,6 +7,9 @@ enableRobotsTXT = true
 summaryLength = 30
 timeZone = 'America/New_York'
 
+[minify]
+  minifyOutput = true
+
 [pagination]
   pagerSize = 12
 

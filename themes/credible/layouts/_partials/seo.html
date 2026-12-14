@@ -2,6 +2,8 @@
 {{- $title := "" }}
 {{- if .IsHome }}
   {{- $title = printf "%s — %s" site.Title site.Params.tagline }}
+{{- else if and (eq .Kind "term") (eq .Data.Plural "tags") }}
+  {{- $title = printf "Posts tagged “%s” | %s" .Title site.Title }}
 {{- else if eq .Kind "term" }}
   {{- $title = printf "%s guides & tutorials | %s" (.Params.seoTitle | default .Title) site.Title }}
 {{- else }}
@@ -10,15 +12,14 @@
 {{- $desc := "" }}
 {{- if .IsHome }}{{ $desc = site.Params.description }}
 {{- else if .Description }}{{ $desc = .Description }}
-{{- else if eq .Kind "term" }}{{ $desc = printf "Tutorials and how-to guides about %s on %s: %d posts." .Title site.Title (len .Pages) }}
+{{- else if eq .Kind "term" }}{{ $n := len .Pages }}{{ $desc = printf "%d %s tagged “%s” on %s: hands-on tutorials and how-to guides." $n (cond (eq $n 1) "post" "posts") .Title site.Title }}
 {{- else if eq .Kind "taxonomy" }}{{ $desc = printf "Browse every %s on %s." (.Title | lower) site.Title }}
 {{- else if .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape }}
 {{- end }}
 {{- $desc = $desc | default site.Params.description | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}
 
 {{- /* Robots: noindex drafts, paginated pages beyond 1, search, thin tags. */ -}}
-{{- $noindex := or .Draft (.Params.noindex) }}
-{{- if and (eq .Kind "term") (eq .Data.Plural "tags") (lt (len .Pages) (site.Params.minTagPostsToIndex | default 3)) }}{{ $noindex = true }}{{ end }}
+{{- $noindex := partial "noindex.html" . }}
 {{- $canonical := .Permalink }}
 {{- if in (slice "home" "section" "term") .Kind }}
   {{- $pg := partial "paginator.html" . }}

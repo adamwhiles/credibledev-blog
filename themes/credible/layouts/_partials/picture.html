@@ -26,6 +26,9 @@
     {{- end }}
   {{- end }}
 {{- end }}
-{{- if not $src }}{{ $src = $img.RelPermalink }}{{ $srcset = slice }}{{ end -}}
+{{- if not $src }}
+  {{- $src = $img.RelPermalink }}{{ $srcset = slice }}
+  {{- if and (eq $img.MediaType.SubType "gif") (not $w) }}{{ with try $img.Width }}{{ if not .Err }}{{ $w = $img.Width }}{{ $h = $img.Height }}{{ end }}{{ end }}{{ end }}
+{{- end -}}
 <img src="{{ $src }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }}{{ if $eager }} fetchpriority="high" decoding="async"{{ else }} loading="lazy" decoding="async"{{ end }}>
 {{- /* trailing */ -}}
