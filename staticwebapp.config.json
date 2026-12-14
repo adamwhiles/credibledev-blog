@@ -6,17 +6,7 @@
       "statusCode": 301
     },
     {
-      "route": "/2023-12-07-testpage/",
-      "redirect": "/",
-      "statusCode": 301
-    },
-    {
       "route": "/categories/homelab",
-      "redirect": "/categories/home-lab/",
-      "statusCode": 301
-    },
-    {
-      "route": "/categories/homelab/",
       "redirect": "/categories/home-lab/",
       "statusCode": 301
     },
