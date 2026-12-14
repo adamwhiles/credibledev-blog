@@ -1,0 +1,19 @@
+{{- $pg := .Paginator }}
+{{- if gt $pg.TotalPages 1 }}
+<nav aria-label="Pagination">
+  <ul class="pagination">
+    {{- with $pg.Prev }}<li><a href="{{ .URL }}" rel="prev" aria-label="Previous page">{{ partial "icon.html" "arrow-left" }}</a></li>{{ end }}
+    {{- $cur := $pg.PageNumber }}
+    {{- range $pg.Pagers }}
+      {{- $n := .PageNumber }}
+      {{- if or (eq $n 1) (eq $n $pg.TotalPages) (and (ge $n (sub $cur 1)) (le $n (add $cur 1))) }}
+        {{- if eq $n $cur }}<li><span aria-current="page">{{ $n }}</span></li>
+        {{- else }}<li><a href="{{ .URL }}" aria-label="Page {{ $n }}">{{ $n }}</a></li>{{ end }}
+      {{- else if or (eq $n (sub $cur 2)) (eq $n (add $cur 2)) }}
+        <li><span class="gap" aria-hidden="true">…</span></li>
+      {{- end }}
+    {{- end }}
+    {{- with $pg.Next }}<li><a href="{{ .URL }}" rel="next" aria-label="Next page">{{ partial "icon.html" "arrow-right" }}</a></li>{{ end }}
+  </ul>
+</nav>
+{{- end }}

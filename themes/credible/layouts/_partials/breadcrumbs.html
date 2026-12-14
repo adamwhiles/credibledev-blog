@@ -1,0 +1,15 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ "/" | relURL }}">Home</a></li>
+    {{- $crumbs := partial "crumbs.html" . }}
+    {{- range $i, $c := $crumbs }}
+      {{- if eq (add $i 1) (len $crumbs) }}
+        {{- if not $.IsPage }}
+    <li aria-current="page">{{ $c.name }}</li>
+        {{- end }}
+      {{- else }}
+    <li><a href="{{ $c.url }}">{{ $c.name }}</a></li>
+      {{- end }}
+    {{- end }}
+  </ol>
+</nav>

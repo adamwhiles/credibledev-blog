@@ -1,0 +1,20 @@
+{{- define "main" }}
+{{- $pages := .RegularPages }}
+{{- $pg := partial "paginator.html" . }}
+<div class="wrap">
+  <header class="page-head">
+    {{ partial "breadcrumbs.html" . }}
+    {{- if eq .Kind "term" }}<p class="eyebrow" style="margin-top:1.25rem">{{ if eq .Data.Plural "tags" }}Tag{{ else }}Topic{{ end }}</p>{{ end }}
+    <h1>{{ if and (eq .Kind "term") (eq .Data.Plural "tags") }}#{{ end }}{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose" style="max-width:65ch">{{ . }}</div>
+    {{- else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+    <p class="count">{{ len $pages }} post{{ if ne (len $pages) 1 }}s{{ end }}{{ if gt $pg.TotalPages 1 }} · page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}{{ end }}</p>
+  </header>
+  <div class="grid">
+    {{- range $i, $p := $pg.Pages }}
+    {{ partial "card.html" (dict "page" $p "eager" (and (eq $pg.PageNumber 1) (lt $i 3))) }}
+    {{- end }}
+  </div>
+  {{ partial "pagination.html" . }}
+</div>
+{{- end }}

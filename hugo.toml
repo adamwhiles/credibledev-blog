@@ -1,70 +1,147 @@
 baseURL = 'https://credibledev.com/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'credibleDEV'
-theme = 'PaperMod'
-sidebar = 'true'
-paginattion.pagerSize = 5
+theme = 'credible'
 
-googleAnalytics = "G-BCWKMZ21D2"
+enableRobotsTXT = true
+summaryLength = 30
+timeZone = 'America/New_York'
 
+[pagination]
+  pagerSize = 12
+
+# Post URLs are /<slug>/ — do not change, every live URL depends on this.
 [permalinks]
-	posts = "/:title"
+  posts = '/:title'
 
-
-[params]	
-	defaultTheme = "dark"
-	disableThemeToggle = true
-	author = "Adam"
-	ShowToc = true
-	TocOpen = true
-	ShowCodeCopyButtons = true
-	ShowShareButtons = true
-	comments = true
-	DateFormat = "01-02-2006"
-	ShowBreadCrumbs = true
-	sidebar = true
-	env = "production"
-	keywords=["Adam Whiles", "tech", "hugo", "proxmox", "linux", "manjaro"]
-
-
-[cover]
-	hidden = false
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
 
 [outputs]
-    home = [ "HTML", "RSS", "JSON" ]
-    
-[[menu.main]]
-identifier = "search"
-name = "search"
-url = "/search/"
-weight = 10
+  home = ['html', 'rss', 'json']
 
-[[menu.main]]
-identifier = "tags"
-name = "tags"
-url = "/tags/"
-weight = 20
+[frontMatter]
+  # Git dates are bulk-import dates, so only an explicit `lastmod:` counts as an update.
+  lastmod = ['lastmod', 'date']
 
-[[menu.main]]
-identifier = "contact"
-name = "contact"
-url = "/contact/"
-weight = 40
+[sitemap]
+  changeFreq = 'monthly'
+  priority = 0.5
 
-[[menu.main]]
-identifier = "categories"
-name = "categories"
-url = "/categories/"
-weight = 30
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
 
-[params.social]
-twitter = "thecredibledev"
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+  [[related.indices]]
+    name = 'categories'
+    weight = 80
 
+[services]
+  [services.googleAnalytics]
+    id = 'G-BCWKMZ21D2'
+  [services.rss]
+    limit = 30
 
-[params.analytics.google]
-SiteVerificationTag = "35o7lngs_P_Gj2s6KPXA9rGeBhwYSvyAbeIhmaQGFrU"
+[params]
+  description = 'Practical, tested guides for Linux, Proxmox home labs, Microsoft Intune and PowerShell, and everyday programming, written by a working IT pro.'
+  tagline = 'Practical guides for Linux, home labs and endpoint management.'
+  mainSections = ['posts']
+  defaultImage = 'images/og-default.png'
+  googleSiteVerification = '35o7lngs_P_Gj2s6KPXA9rGeBhwYSvyAbeIhmaQGFrU'
+  adsenseClient = 'ca-pub-1724789470420134'
+  commentBoxId = '5750530664038400-proj'
+  buyMeACoffee = 'credibledev'
+  contactFormAction = 'https://formspree.io/f/xrgwodly'
+  # Tags with fewer posts than this are noindexed (thin pages).
+  minTagPostsToIndex = 3
 
+  [params.author]
+    name = 'Adam Whiles'
+    shortName = 'Adam'
+    url = '/about/'
+    bio = 'IT pro and developer writing hands-on guides on Linux, Proxmox, Intune and PowerShell: the fixes and setups I actually use.'
 
+  [params.social]
+    twitter = 'thecredibledev'
 
+  # Topic tiles on the home page; slugs are existing category URLs.
+  [[params.topics]]
+    name = 'Linux'
+    category = 'linux'
+    icon = 'terminal'
+    blurb = 'Manjaro, Arch, Fedora and Ubuntu: setup, tools and fixes.'
+  [[params.topics]]
+    name = 'Home Lab'
+    category = 'home-lab'
+    icon = 'server'
+    blurb = 'Proxmox, Docker, Pi-hole, NAS and self-hosting.'
+  [[params.topics]]
+    name = 'Intune & PowerShell'
+    category = 'intune'
+    icon = 'shield'
+    blurb = 'Endpoint management, Win32 apps and scripts that scale.'
+  [[params.topics]]
+    name = 'Programming'
+    category = 'programming'
+    icon = 'code'
+    blurb = 'Bash, Python, .NET and JavaScript, with a Linux bias.'
 
+[menus]
+  [[menus.main]]
+    name = 'Linux'
+    pageRef = '/categories/linux'
+    weight = 10
+  [[menus.main]]
+    name = 'Home Lab'
+    pageRef = '/categories/home-lab'
+    weight = 20
+  [[menus.main]]
+    name = 'Intune'
+    pageRef = '/categories/intune'
+    weight = 30
+  [[menus.main]]
+    name = 'Programming'
+    pageRef = '/categories/programming'
+    weight = 40
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 50
 
+  [[menus.footer]]
+    name = 'All posts'
+    pageRef = '/posts'
+    weight = 10
+  [[menus.footer]]
+    name = 'Categories'
+    pageRef = '/categories'
+    weight = 20
+  [[menus.footer]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 30
+  [[menus.footer]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+  [[menus.footer]]
+    name = 'Contact'
+    pageRef = '/contact'
+    weight = 50

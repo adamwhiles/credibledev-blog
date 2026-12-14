@@ -1,0 +1,72 @@
+{{- define "main" }}
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $pg := partial "paginator.html" . }}
+{{- if eq $pg.PageNumber 1 }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ len $posts }} hands-on guides and counting</p>
+      <h1>Practical guides for <span class="grad">Linux, home labs</span> and endpoint management.</h1>
+      <p class="lead">Step-by-step tutorials on Manjaro and Arch, Proxmox and Docker, Microsoft Intune and PowerShell, written up after doing the work.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "posts/" | relURL }}">Browse all guides {{ partial "icon.html" "arrow-right" }}</a>
+        <a class="btn" href="{{ "search/" | relURL }}">{{ partial "icon.html" "search" }} Search</a>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <pre><span class="p">adam@credibledev</span>:<span class="o">~</span>$ ls topics/
+<span class="o">linux/  home-lab/  intune/  programming/</span>
+<span class="p">adam@credibledev</span>:<span class="o">~</span>$ cat README.md
+<span class="c"># Tested fixes, not theory.</span>
+<span class="c"># Every guide is something I ran myself.</span>
+<span class="p">adam@credibledev</span>:<span class="o">~</span>$ <span class="logo"><span class="cursor"></span></span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="topics-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="topics-title">Browse by topic</h2><a href="{{ "categories/" | relURL }}">All categories →</a></div>
+    <div class="topics">
+      {{- range site.Params.topics }}
+      {{- $c := partial "category.html" .category }}
+      {{- $n := len (index site.Taxonomies.categories .category) }}
+      <a class="topic" href="{{ $c.rel }}">
+        <span class="topic-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .name }}</h3>
+        <p>{{ .blurb }}</p>
+        <span class="count">{{ $n }} guide{{ if ne $n 1 }}s{{ end }} →</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="latest-title">Latest guides</h2><a href="{{ "posts/" | relURL }}">View all →</a></div>
+    {{- range first 1 $pg.Pages }}
+    {{ partial "card.html" (dict "page" . "featured" true "eager" true) }}
+    {{- end }}
+    <div class="grid" style="margin-top:1.5rem">
+      {{- range after 1 $pg.Pages }}
+      {{ partial "card.html" (dict "page" .) }}
+      {{- end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+</section>
+{{- else }}
+<div class="wrap">
+  <header class="page-head">
+    <h1>Latest guides</h1>
+    <p class="count">Page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}</p>
+  </header>
+  <div class="grid">
+    {{- range $pg.Pages }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+  </div>
+  {{ partial "pagination.html" . }}
+</div>
+{{- end }}
+{{- end }}

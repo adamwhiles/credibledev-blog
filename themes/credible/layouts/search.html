@@ -1,0 +1,19 @@
+{{- define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <h1>Search</h1>
+    <p>Search {{ len (where site.RegularPages "Section" "in" site.Params.mainSections) }} guides by title, tag or content.</p>
+  </header>
+  <form class="search-box" role="search" action="{{ .RelPermalink }}" onsubmit="return false">
+    {{ partial "icon.html" "search" }}
+    <label for="search-input" class="visually-hidden">Search guides</label>
+    <input id="search-input" class="input" type="search" name="q" placeholder="Try “proxmox”, “intune” or “pacman”…" autocomplete="off" autofocus data-index="{{ "index.json" | relURL }}">
+  </form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  <ul id="search-results" class="search-results"></ul>
+</div>
+{{- end }}
+{{- define "scripts" }}
+{{- $js := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/search.js" | minify) | resources.Concat "js/search.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}

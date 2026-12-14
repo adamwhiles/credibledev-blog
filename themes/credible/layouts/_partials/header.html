@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+      <span class="lt">&lt;</span>credible<span class="dev">DEV</span><span class="gt">/&gt;</span>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      {{- $current := . }}
+      {{- $postCat := "" }}
+      {{- if and .IsPage (in site.Params.mainSections .Section) }}{{ with .Params.categories }}{{ $postCat = (partial "category.html" (index . 0)).rel }}{{ end }}{{ end }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ else if and $postCat (eq $postCat .URL) }} class="active"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn search-btn" href="{{ "search/" | relURL }}" aria-label="Search">
+        {{ partial "icon.html" "search" }}<span class="label">Search</span><kbd>/</kbd>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        <span class="sun">{{ partial "icon.html" "sun" }}</span><span class="moon">{{ partial "icon.html" "moon" }}</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        {{ partial "icon.html" "menu" }}
+      </button>
+    </div>
+  </div>
+</header>

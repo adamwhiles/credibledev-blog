@@ -1,0 +1,4 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and $u.IsAbs (not (strings.HasPrefix .Destination site.BaseURL)) (ne $u.Host "credibledev.com") (ne $u.Host "www.credibledev.com") -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}

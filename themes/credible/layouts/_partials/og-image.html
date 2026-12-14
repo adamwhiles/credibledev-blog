@@ -1,0 +1,21 @@
+{{- /* Returns dict(url,width,height,alt) for social images: 1200x630 crop of the cover, else the site default. */ -}}
+{{- $out := dict }}
+{{- $alt := .Params.cover.alt | default .Title | default site.Title }}
+{{- with .Params.cover.image }}
+  {{- $src := $.Resources.Get (strings.TrimPrefix "./" .) }}
+  {{- with $src }}
+    {{- with try (.Fill "1200x630 Center jpg q82") }}
+      {{- if .Err }}
+        {{- $out = dict "url" $src.Permalink "alt" $alt }}
+      {{- else }}
+        {{- $out = dict "url" .Value.Permalink "width" 1200 "height" 630 "alt" $alt }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if not $out.url }}
+  {{- with resources.Get site.Params.defaultImage }}
+    {{- $out = dict "url" .Permalink "width" .Width "height" .Height "alt" site.Title }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

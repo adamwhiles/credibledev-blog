@@ -1,0 +1,14 @@
+{{- /* Returns a slice of dict(name,url) after "Home". Posts: Category > Post. */ -}}
+{{- $out := slice }}
+{{- if and .IsPage (in site.Params.mainSections .Section) }}
+  {{- with .Params.categories }}
+    {{- $c := partial "category.html" (index . 0) }}
+    {{- $out = $out | append (dict "name" $c.name "url" $c.url) }}
+  {{- else }}
+    {{- $out = $out | append (dict "name" "Posts" "url" ("posts/" | absURL)) }}
+  {{- end }}
+{{- else if eq .Kind "term" }}
+  {{- with .Parent }}{{ $out = $out | append (dict "name" .Title "url" .Permalink) }}{{ end }}
+{{- end }}
+{{- $out = $out | append (dict "name" .Title "url" .Permalink) }}
+{{- return $out }}

@@ -1,0 +1,16 @@
+<aside class="author-box" aria-label="About the author">
+  <span class="avatar lg" aria-hidden="true">{{ substr site.Params.author.name 0 1 }}</span>
+  <div>
+    <h2>Written by {{ site.Params.author.name }}</h2>
+    <p>{{ site.Params.author.bio }}</p>
+    <div class="author-actions">
+      <a class="btn" href="{{ site.Params.author.url | relURL }}">More about me</a>
+      {{- with site.Params.buyMeACoffee }}
+      <a class="btn btn-coffee" href="https://www.buymeacoffee.com/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "coffee" }} Buy me a coffee</a>
+      {{- end }}
+      {{- with site.Params.social.twitter }}
+      <a class="btn" href="https://x.com/{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" "twitter" }} @{{ . }}</a>
+      {{- end }}
+    </div>
+  </div>
+</aside>

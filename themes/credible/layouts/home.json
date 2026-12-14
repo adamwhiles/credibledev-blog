@@ -1,0 +1,5 @@
+{{- $items := slice }}
+{{- range where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{- $items = $items | append (dict "title" .Title "permalink" .RelPermalink "summary" (.Description | default (.Summary | plainify | htmlUnescape) | truncate 160) "tags" (.Params.tags | default slice) "content" (.Plain | truncate 3000)) }}
+{{- end }}
+{{- $items | jsonify }}

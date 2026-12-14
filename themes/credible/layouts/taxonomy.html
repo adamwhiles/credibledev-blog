@@ -1,0 +1,27 @@
+{{- define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p>{{ if eq .Data.Plural "tags" }}Every tag used on {{ site.Title }}, most-used first.{{ else }}Browse guides by topic.{{ end }}</p>
+  </header>
+  {{- if eq .Data.Plural "categories" }}
+  <div class="topics">
+    {{- range .Data.Terms.ByCount }}
+    <a class="topic" href="{{ .Page.RelPermalink }}">
+      <span class="topic-icon">{{ partial "icon.html" "folder" }}</span>
+      <h3>{{ .Page.Title }}</h3>
+      {{- with .Page.Description }}<p>{{ . }}</p>{{ end }}
+      <span class="count">{{ .Count }} guide{{ if ne .Count 1 }}s{{ end }} →</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="term-cloud">
+    {{- range .Data.Terms.ByCount }}
+    <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="count">{{ .Count }}</span></a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}
