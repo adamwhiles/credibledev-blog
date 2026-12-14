@@ -23,7 +23,7 @@ Linux has a built-in command called [tail](https://man7.org/linux/man-pages/man1
 
 ## Common Tail Command Options
 
-#### Tail - Default Action
+### Tail - Default Action
 
 Simply running to tail command with a filename and no other options will display the last 10 lines of the file in the terminal window. The test file has 15 lines in it, as you can see, only the last 10 lines are printed on the screen.
 
@@ -33,7 +33,7 @@ tail filename
 
 ![tail command with default options](images/tail-command-default-option.png)
 
-#### Tail -n Displaying a Specific Number of Lines
+### Tail -n Displaying a Specific Number of Lines
 
 Maybe you want to run the tail command to get something other than the default 10 lines. This is exactly what the -n option is for. You can specify the exact number of lines that you want tail to output in the terminal. In the example below, we request 15 lines which is the entire document in this case.
 
@@ -43,7 +43,7 @@ tail -n 15 filename
 
 ![tail display specific number of lines](images/tail-display-specific-number-of-lines.png)
 
-#### Tail -f Track or Watch for Changes to a File
+### Tail -f Track or Watch for Changes to a File
 
 This is probably one of the most useful functions of the tail command in Linux. Using the -f option allows us to monitor a file for any new lines added. This is sometimes referred to as the "follow" command. Imagine you want to monitor a log file, using the -f option with tail can serve this purpose. In the first screenshot below, we see that we are monitoring the tailTest.txt file. We also have the file open in nano, prepared to add a new line as an example.
 

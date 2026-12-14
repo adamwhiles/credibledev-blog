@@ -3,36 +3,31 @@
 {{- $showToc := and (ne .Params.toc false) (gt .WordCount 400) (in .TableOfContents "<li") }}
 <article class="post">
   <div class="wrap">
+    {{- $toc := .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav aria-label="On this page">` | safeHTML }}
     <div class="post-layout{{ if not $showToc }} no-toc{{ end }}">
-    <header class="post-header">
-      {{ partial "breadcrumbs.html" . }}
-      <div class="chips">
-        {{- range .Params.categories }}{{ $c := partial "category.html" . }}<a class="chip" href="{{ $c.rel }}">{{ $c.name }}</a>{{ end }}
-      </div>
-      <h1>{{ .Title }}{{ if .Draft }} <small class="chip">draft</small>{{ end }}</h1>
-      {{- with .Description }}<p class="description">{{ . }}</p>{{ end }}
-      <div class="byline">
-        <a class="who" href="{{ site.Params.author.url | relURL }}" rel="author"><span class="avatar" aria-hidden="true">{{ substr site.Params.author.name 0 1 }}</span>{{ site.Params.author.name }}</a>
-        <span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
-        {{- if gt (.Lastmod.Sub .Date).Hours 24 }}
-        <span>{{ partial "icon.html" "refresh" }} Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
-        {{- end }}
-        <span>{{ partial "icon.html" "clock" }} {{ .ReadingTime }} min read</span>
-      </div>
-    </header>
-    </div>
-    {{- if not .Params.cover.hidden }}{{ with .Params.cover.image }}{{ with $.Resources.Get (strings.TrimPrefix "./" .) }}
-    <figure class="post-cover">
-      {{ partial "picture.html" (dict "img" . "alt" ($.Params.cover.alt | default $.Title) "sizes" "(min-width: 1000px) 1000px, 100vw" "eager" true "widths" (slice 480 800 1000 1400)) }}
-    </figure>
-    {{- end }}{{ end }}{{ end }}
-
-    <div class="post-layout{{ if not $showToc }} no-toc{{ end }}">
-      <div>
+      <div class="post-main">
+        <header class="post-header">
+          {{ partial "breadcrumbs.html" . }}
+          <h1>{{ .Title }}{{ if .Draft }} <small class="chip">draft</small>{{ end }}</h1>
+          {{- with .Description }}<p class="description">{{ . }}</p>{{ end }}
+          <div class="byline">
+            <a class="who" href="{{ site.Params.author.url | relURL }}" rel="author"><span class="avatar" aria-hidden="true">{{ substr site.Params.author.name 0 1 }}</span>{{ site.Params.author.name }}</a>
+            <span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
+            {{- if gt (.Lastmod.Sub .Date).Hours 24 }}
+            <span>{{ partial "icon.html" "refresh" }} Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
+            {{- end }}
+            <span>{{ partial "icon.html" "clock" }} {{ .ReadingTime }} min read</span>
+          </div>
+        </header>
+        {{- if not .Params.cover.hidden }}{{ with .Params.cover.image }}{{ with $.Resources.Get (strings.TrimPrefix "./" .) }}
+        <figure class="post-cover">
+          {{ partial "picture.html" (dict "img" . "alt" ($.Params.cover.alt | default $.Title) "sizes" "(min-width: 760px) 672px, 100vw" "eager" true "widths" (slice 480 720 1000 1344)) }}
+        </figure>
+        {{- end }}{{ end }}{{ end }}
         {{- if $showToc }}
         <details class="toc-mobile">
           <summary>On this page</summary>
-          <div class="toc">{{ .TableOfContents }}</div>
+          <div class="toc">{{ $toc }}</div>
         </details>
         {{- end }}
         <div class="prose">
@@ -49,8 +44,9 @@
           {{ partial "author-box.html" . }}
           {{- if or .PrevInSection .NextInSection }}
           <nav class="post-nav" aria-label="More posts">
-            {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}" rel="prev"><small>← Older</small>{{ .Title }}</a>{{ end }}
-            {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}" rel="next"><small>Newer →</small>{{ .Title }}</a>{{ end }}
+            {{- /* Hugo: .NextInSection is the newer post, .PrevInSection the older one. */ -}}
+            {{- with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}" rel="prev"><small>← Older</small>{{ .Title }}</a>{{ end }}
+            {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}" rel="next"><small>Newer →</small>{{ .Title }}</a>{{ end }}
           </nav>
           {{- end }}
           {{- if and site.Params.commentBoxId (ne .Params.comments false) }}
@@ -62,12 +58,12 @@
         </footer>
       </div>
       {{- if $showToc }}
-      <aside class="toc-rail" aria-label="Table of contents">
+      <div class="toc-rail">
         <div class="toc-sticky toc">
-          <p class="toc-title">On this page</p>
-          {{ .TableOfContents }}
+          <p class="toc-title" aria-hidden="true">On this page</p>
+          {{ $toc }}
         </div>
-      </aside>
+      </div>
       {{- end }}
     </div>
 

@@ -1,5 +1,2 @@
 {{- /* Single source of truth for list pagination (also used by <head> for canonical/robots). */ -}}
-{{- $pages := slice }}
-{{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "in" site.Params.mainSections }}
-{{- else }}{{ $pages = .RegularPages.ByDate.Reverse }}{{ end }}
-{{- return .Paginate $pages }}
+{{- return .Paginate (partial "list-pages.html" .) }}

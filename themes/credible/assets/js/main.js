@@ -3,6 +3,7 @@
 
   // Theme toggle (initial theme is set inline in <head> to avoid a flash).
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     btn.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
@@ -15,16 +16,16 @@
   const menuBtn = document.querySelector('[data-menu-toggle]');
   const nav = document.getElementById('site-nav');
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    const setOpen = (open) => {
+      nav.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
-    });
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.focus();
-      }
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); menuBtn.focus(); }
     });
   }
 
@@ -40,30 +41,25 @@
     }
   });
 
-  // Code blocks: language label + copy button
-  document.querySelectorAll('.prose div.highlight, .prose > pre').forEach((block) => {
-    if (block.closest('.code-block')) return;
-    const pre = block.tagName === 'PRE' ? block : block.querySelector('pre');
-    if (!pre) return;
-    const code = pre.querySelector('code');
-    const lang = (code && code.dataset.lang) || '';
-    const wrap = document.createElement('div');
-    wrap.className = 'code-block';
-    const head = document.createElement('div');
-    head.className = 'code-head';
-    head.innerHTML = '<span class="code-lang"></span><button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>';
-    head.querySelector('.code-lang').textContent = lang || 'code';
-    block.parentNode.insertBefore(wrap, block);
-    wrap.append(head, block);
-    const btn = head.querySelector('.copy-btn');
+  // Screen-reader announcements
+  const live = document.createElement('div');
+  live.className = 'visually-hidden';
+  live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  const announce = (msg) => { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 50); };
+
+  // Code blocks: header markup is rendered by Hugo (render-codeblock.html); JS only wires copy.
+  document.querySelectorAll('.code-block .copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const text = (code || pre).innerText.replace(/\n$/, '');
+      const code = btn.closest('.code-block').querySelector('pre code') || btn.closest('.code-block').querySelector('pre');
+      const text = code.innerText.replace(/\n$/, '');
       try {
         await navigator.clipboard.writeText(text);
         btn.textContent = 'Copied';
         btn.classList.add('copied');
+        announce('Code copied to clipboard');
       } catch (e) {
-        btn.textContent = 'Press ⌘C';
+        btn.textContent = 'Copy failed';
       }
       setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
     });
@@ -95,8 +91,9 @@
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copyLink);
-        btn.setAttribute('aria-label', 'Link copied');
         btn.classList.add('copied');
+        announce('Link copied to clipboard');
+        setTimeout(() => btn.classList.remove('copied'), 1800);
       } catch (e) {}
     });
   });

@@ -22,7 +22,7 @@
       "wordCount" $p.WordCount "inLanguage" (site.Language.Locale | default "en-US")
       "keywords" (delimit (union ($p.Params.tags | default slice) ($p.Params.categories | default slice)) ", ") }}
   {{- with .img }}{{ with .url }}{{ $post = merge $post (dict "image" (slice .)) }}{{ end }}{{ end }}
-  {{- with $p.Params.categories }}{{ $post = merge $post (dict "articleSection" (partial "category.html" (index . 0)).name) }}{{ end }}
+  {{- with partial "topic.html" $p }}{{ $post = merge $post (dict "articleSection" .name) }}{{ else }}{{ with $p.Params.categories }}{{ $post = merge $post (dict "articleSection" (partial "category.html" (index . 0)).name) }}{{ end }}{{ end }}
   {{- $graph = $graph | append $post }}
 {{- else if eq $p.Kind "page" }}
   {{- $type := cond (eq $p.Layout "about") "AboutPage" (cond (eq $p.Layout "contact") "ContactPage" "WebPage") }}

@@ -1,0 +1,8 @@
+{{- /* Pages listed on a home/section/term page. A topic's main category page lists the whole topic roll-up. */ -}}
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- else if and (eq .Kind "term") (eq .Data.Plural "categories") }}
+  {{- $term := .Data.Term }}
+  {{- range site.Params.topics }}{{ if eq .category $term }}{{ $pages = (partial "topic-pages.html" .).ByDate.Reverse }}{{ end }}{{ end }}
+{{- end }}
+{{- return $pages }}

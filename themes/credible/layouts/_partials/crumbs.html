@@ -1,11 +1,16 @@
-{{- /* Returns a slice of dict(name,url) after "Home". Posts: Category > Post. */ -}}
+{{- /* Returns a slice of dict(name,url) after "Home". Posts: Topic > [Category] > Post. */ -}}
 {{- $out := slice }}
 {{- if and .IsPage (in site.Params.mainSections .Section) }}
+  {{- $topic := partial "topic.html" . }}
+  {{- with $topic }}{{ $out = $out | append (dict "name" .name "url" .url) }}{{ end }}
   {{- with .Params.categories }}
-    {{- $c := partial "category.html" (index . 0) }}
-    {{- $out = $out | append (dict "name" $c.name "url" $c.url) }}
+    {{- $c := index . 0 }}
+    {{- if or (not $topic) (ne ($c | urlize) $topic.category) }}
+      {{- $cd := partial "category.html" $c }}
+      {{- $out = $out | append (dict "name" $cd.name "url" $cd.url) }}
+    {{- end }}
   {{- else }}
-    {{- $out = $out | append (dict "name" "Posts" "url" ("posts/" | absURL)) }}
+    {{- if not $topic }}{{ $out = $out | append (dict "name" "Posts" "url" ("posts/" | absURL)) }}{{ end }}
   {{- end }}
 {{- else if eq .Kind "term" }}
   {{- with .Parent }}{{ $out = $out | append (dict "name" .Title "url" .Permalink) }}{{ end }}

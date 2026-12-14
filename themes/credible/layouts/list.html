@@ -1,5 +1,5 @@
 {{- define "main" }}
-{{- $pages := .RegularPages }}
+{{- $pages := partial "list-pages.html" . }}
 {{- $pg := partial "paginator.html" . }}
 <div class="wrap">
   <header class="page-head">

@@ -12,7 +12,7 @@
 {{- $desc := "" }}
 {{- if .IsHome }}{{ $desc = site.Params.description }}
 {{- else if .Description }}{{ $desc = .Description }}
-{{- else if eq .Kind "term" }}{{ $n := len .Pages }}{{ $desc = printf "%d %s tagged “%s” on %s: hands-on tutorials and how-to guides." $n (cond (eq $n 1) "post" "posts") .Title site.Title }}
+{{- else if eq .Kind "term" }}{{ $n := len (partial "list-pages.html" .) }}{{ $desc = printf "%d %s tagged “%s” on %s: hands-on tutorials and how-to guides." $n (cond (eq $n 1) "post" "posts") .Title site.Title }}
 {{- else if eq .Kind "taxonomy" }}{{ $desc = printf "Browse every %s on %s." (.Title | lower) site.Title }}
 {{- else if .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape }}
 {{- end }}

@@ -88,21 +88,25 @@ timeZone = 'America/New_York'
   [[params.topics]]
     name = 'Linux'
     category = 'linux'
+    includes = ['linux', 'manjaro', 'gaming']
     icon = 'terminal'
     blurb = 'Manjaro, Arch, Fedora and Ubuntu: setup, tools and fixes.'
   [[params.topics]]
     name = 'Home Lab'
     category = 'home-lab'
+    includes = ['home-lab', 'proxmox', 'vps-setup', 'vdi']
     icon = 'server'
     blurb = 'Proxmox, Docker, Pi-hole, NAS and self-hosting.'
   [[params.topics]]
     name = 'Intune & PowerShell'
     category = 'intune'
+    includes = ['intune', 'powershell', 'azure', 'sccm', 'windows-10']
     icon = 'shield'
     blurb = 'Endpoint management, Win32 apps and scripts that scale.'
   [[params.topics]]
     name = 'Programming'
     category = 'programming'
+    includes = ['programming', 'bash-scripting', 'python', 'javascript', 'dotnet-programming']
     icon = 'code'
     blurb = 'Bash, Python, .NET and JavaScript, with a Linux bias.'
 

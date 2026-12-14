@@ -1,0 +1,16 @@
+{{- /* Main topic for a page (from params.topics roll-ups) or a category name. Returns dict(name,rel,url,category,includes) or nil. */ -}}
+{{- $cats := slice }}
+{{- if reflect.IsSlice . }}{{ $cats = . }}{{ else if eq (printf "%T" .) "string" }}{{ $cats = slice . }}{{ else }}{{ $cats = .Params.categories | default slice }}{{ end }}
+{{- $out := false }}
+{{- range $cats }}
+  {{- $c := . | urlize }}
+  {{- if not $out }}
+    {{- range site.Params.topics }}
+      {{- if and (not $out) (in .includes $c) }}
+        {{- $t := partial "category.html" .category }}
+        {{- $out = dict "name" .name "rel" $t.rel "url" $t.url "category" .category "includes" .includes }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

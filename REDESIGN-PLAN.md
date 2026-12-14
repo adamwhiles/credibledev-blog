@@ -112,3 +112,39 @@ A UI/UX specialist subagent will review the mockup and the built pages before si
 | Main nav topics | Linux · Home Lab · Intune · Programming |
 
 Nothing is pushed or deployed until you say so. Work stays on `redesign/theme-and-seo`, and an Azure PR preview is available when you're ready.
+
+---
+
+## 7. Build status (2026-12-14)
+
+Done on `redesign/theme-and-seo`. PaperMod is removed, and the site runs on `themes/credible`.
+
+**Changes from the plan:**
+- **`lastmod` comes only from front matter, not Git.** The Git dates are 2024/2025 bulk-import dates and would show false "Updated" dates. Set `lastmod:` in a post when you really update it.
+- **Topic roll-ups:** the four nav topics each pull in related categories (`params.topics[].includes` in `hugo.toml`). For example, `/categories/home-lab/` lists Proxmox, VPS and VDI posts too.
+- **Merged categories:** `homelab` was merged into `home-lab`, and `/categories/homelab/` 301-redirects there (`staticwebapp.config.json`).
+- **Removed page:** `/2023-12-07-testpage/` was a test page that had been published live. It's deleted and redirects to `/`.
+- **No `www` → apex redirect:** this is handled where the custom domain is set up in Azure, not in the config.
+- **AdSense:** auto-ads can't have space reserved for them. Instead, they load after the page is idle, and CSS keeps them from breaking the grids.
+
+**Verification:**
+- **URLs:** all 179 live sitemap URLs still build, except the two that redirect.
+- **Sitemap:** now lists only the 102 indexable pages. Thin tags, tags that duplicate a category, search, 404 and page 2+ of lists are `noindex,follow`.
+- **Lighthouse** (mobile and desktop; home, post, code-heavy post, category, contact):
+  - Performance 99–100
+  - Accessibility 100
+  - SEO 100
+  - CLS 0
+- **Mobile layout:** no horizontal overflow at 375px on any page in the sitemap.
+
+**Left for you:**
+- Write the About page (`content/about.md`) in your own words. Add a photo if you want one.
+- Six older posts have headings that skip levels (for example `##` → `####`):
+  - `spectacle-the-best-manjaro-screenshot-utility`
+  - `beginners-guide-to-bash-scripting`
+  - `how-to-install-nodejs-on-manjaro-linux`
+  - `install-docker-and-portainer-on-proxmox`
+  - `install-pihole-on-a-proxmox-ubuntu-container`
+  - `linux-c-net-gui-app-using-avalonia-ui`
+- About 22 images have no alt text. They currently fall back to "Screenshot: <post title>".
+- In AdSense, set the anchor ad to the bottom so it doesn't cover the sticky header.

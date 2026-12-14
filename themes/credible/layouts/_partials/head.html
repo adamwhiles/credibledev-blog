@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}})();</script>
 {{- partial "seo.html" . }}
 <meta name="theme-color" content="#0a0e13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">

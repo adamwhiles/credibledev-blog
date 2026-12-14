@@ -4,7 +4,7 @@ created: 2023-10-10
 date: 2023-10-10
 categories: 
   - proxmox
-  - homelab
+  - home-lab
 tags: 
   - proxmox
   - synology
