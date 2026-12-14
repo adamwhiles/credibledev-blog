@@ -1,6 +1,6 @@
 ---
 title: Proxmox VS Hyper-V - Which Hypervisor Should You Choose?
-description: Trying to decide which Hypervisor is best for you? Find out in this detailed comparison of Proxmox and Hyper-V inlcuding GPU passthrough capabilities.
+description: Trying to decide which Hypervisor is best for you? Find out in this detailed comparison of Proxmox and Hyper-V, including GPU passthrough capabilities.
 date: 2023-12-12
 created: 2023-12-12
 url: /proxmox-vs-hyper-v

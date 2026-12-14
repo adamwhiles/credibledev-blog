@@ -13,7 +13,7 @@ tags:
   - vscode
 authors: 
   - thecd
-description: ""
+description: "Install Node.js on Linux the easy way with Node Version Manager (NVM), and switch between Node versions without extra setup."
 cover:
     image: images/linux-how-to-install-node-js.png
 url: "/linux-how-to-install-node-js"

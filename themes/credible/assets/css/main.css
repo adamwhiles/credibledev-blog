@@ -281,6 +281,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 /* ---------- Post ---------- */
 .post-layout { display: grid; grid-template-columns: minmax(0, var(--prose)) 260px; justify-content: center; gap: clamp(2rem, 4vw, 4rem); }
 .post-layout.no-toc { grid-template-columns: minmax(0, var(--prose)); }
+.post-layout > * { min-width: 0; }
 @media (max-width: 1100px) { .post-layout { grid-template-columns: minmax(0, var(--prose)); } .toc-rail { display: none; } }
 
 .post-header { padding: clamp(2rem, 5vw, 3.5rem) 0 1.5rem; min-width: 0; }
@@ -312,7 +313,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 1100px) { .toc-mobile { display: block; } }
 
 /* Prose */
-.prose { font-size: 1.075rem; line-height: 1.8; color: var(--text-soft); min-width: 0; }
+.prose { font-size: 1.075rem; line-height: 1.8; color: var(--text-soft); min-width: 0; overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.25em; }
 .prose p, .prose ul, .prose ol { margin-bottom: 0; }
 .prose h2 { font-size: var(--step-2); margin: 2.4em 0 .7em; padding-top: .2em; }
@@ -320,7 +321,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .prose h4, .prose h5, .prose h6 { font-size: 1.05rem; margin: 1.8em 0 .5em; }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0; }
 .prose strong { color: var(--text); }
-.prose a { font-weight: 500; }
+.prose a { font-weight: 500; overflow-wrap: anywhere; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: .4em; }
 .prose li::marker { color: var(--accent); }
