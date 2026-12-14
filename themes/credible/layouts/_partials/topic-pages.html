@@ -1,0 +1,2 @@
+{{- /* Posts belonging to a topic (any of its included categories). Param: topic dict. */ -}}
+{{- return where (where site.RegularPages "Section" "in" site.Params.mainSections) "Params.categories" "intersect" .includes }}

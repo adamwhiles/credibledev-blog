@@ -1,0 +1,8 @@
+{{- /* true if this page should be noindexed (pagination is handled separately in seo.html). */ -}}
+{{- $no := or .Draft (.Params.noindex) (eq .Kind "404") }}
+{{- if and (eq .Kind "term") (eq .Data.Plural "tags") }}
+  {{- if lt (len .Pages) (site.Params.minTagPostsToIndex | default 3) }}{{ $no = true }}{{ end }}
+  {{- /* Tags that duplicate a category (/tags/linux/ vs /categories/linux/) defer to the category. */ -}}
+  {{- if site.GetPage (printf "/categories/%s" .Data.Term) }}{{ $no = true }}{{ end }}
+{{- end }}
+{{- return $no }}

@@ -1,0 +1,24 @@
+{{- define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description | default "Questions about a guide, spotted a mistake, or want to suggest a topic? Send a message and I'll get back to you." }}</p>
+  </header>
+  <form class="form-card" action="{{ site.Params.contactFormAction }}" method="POST">
+    <div class="field">
+      <label for="c-name">Name</label>
+      <input class="input" id="c-name" type="text" name="name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="c-email">Email <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+      <input class="input" id="c-email" type="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="c-message">Message <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+      <textarea class="textarea" id="c-message" name="message" required></textarea>
+    </div>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-primary" type="submit">{{ partial "icon.html" "mail" }} Send message</button>
+  </form>
+</div>
+{{- end }}

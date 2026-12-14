@@ -1,0 +1,5 @@
+{{- /* Given a category name, returns dict(name,url) using the term page's title when it exists. */ -}}
+{{- $p := site.GetPage (printf "/categories/%s" (. | urlize)) }}
+{{- $out := dict "name" (. | humanize | title) "url" (printf "categories/%s/" (. | urlize) | absURL) "rel" (printf "categories/%s/" (. | urlize) | relURL) }}
+{{- with $p }}{{ $out = dict "name" .Title "url" .Permalink "rel" .RelPermalink }}{{ end }}
+{{- return $out }}

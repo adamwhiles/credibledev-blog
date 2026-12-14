@@ -1,0 +1,25 @@
+{{- $u := urls.Parse .Destination }}
+{{- $img := "" }}
+{{- if not $u.IsAbs }}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with .Page.Resources.Get $path }}{{ $img = . }}{{ else }}{{ with resources.Get $path }}{{ $img = . }}{{ end }}{{ end }}
+{{- end }}
+{{- /* Alt text: author's text, else a readable filename, else the page title for generic names like image-55 / Screenshot-... */ -}}
+{{- $alt := .PlainText }}
+{{- if not $alt }}
+  {{- $base := path.BaseName $u.Path | replaceRE `-\d+x\d+$` "" }}
+  {{- if findRE `(?i)^(image|img|screenshot|screen-shot|pasted)[-_ ]?[\d-]*` $base }}
+    {{- $alt = printf "Screenshot: %s" .Page.Title }}
+  {{- else }}
+    {{- $alt = $base | replaceRE `[-_]+` " " | strings.TrimSpace }}
+  {{- end }}
+{{- end }}
+{{- $fig := and .IsBlock .Title }}
+{{- if $fig }}<figure>{{ end }}
+{{- with $img }}
+  {{- partial "picture.html" (dict "img" . "alt" $alt "sizes" "(min-width: 820px) 760px, 100vw") }}
+{{- else }}
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end }}
+{{- if $fig }}<figcaption>{{ .Title | markdownify }}</figcaption></figure>{{ end }}
+{{- /* */ -}}

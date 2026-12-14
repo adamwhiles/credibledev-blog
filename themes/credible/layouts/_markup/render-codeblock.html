@@ -1,0 +1,11 @@
+{{- $lang := .Type }}
+{{- $labels := dict "sh" "bash" "shell" "bash" "console" "terminal" "ps1" "powershell" "pwsh" "powershell" "yml" "yaml" "js" "javascript" "py" "python" "cs" "c#" "csharp" "c#" }}
+{{- $label := index $labels $lang | default $lang }}
+<div class="code-block">
+  <div class="code-head">
+    <span class="code-lang">{{ $label }}</span>
+    <button type="button" class="copy-btn">Copy</button>
+  </div>
+  {{- transform.Highlight .Inner ($lang | default "text") .Options }}
+</div>
+{{- /* */ -}}

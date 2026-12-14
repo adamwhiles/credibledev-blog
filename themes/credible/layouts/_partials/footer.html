@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="logo" href="{{ "/" | relURL }}"><span class="lt">&lt;</span>credible<span class="dev">DEV</span><span class="gt">/&gt;</span></a>
+        <p>{{ site.Params.tagline }} Tested write-ups from {{ site.Params.author.shortName }}.</p>
+        <div class="footer-social">
+          {{- with site.Params.social.twitter }}
+          <a class="icon-btn" href="https://x.com/{{ . }}" rel="me noopener" target="_blank" aria-label="credibleDEV on X">{{ partial "icon.html" "twitter" }}</a>
+          {{- end }}
+          <a class="icon-btn" href="{{ "index.xml" | relURL }}" aria-label="RSS feed">{{ partial "icon.html" "rss" }}</a>
+          {{- with site.Params.buyMeACoffee }}
+          <a class="icon-btn" href="https://www.buymeacoffee.com/{{ . }}" rel="noopener" target="_blank" aria-label="Buy me a coffee">{{ partial "icon.html" "coffee" }}</a>
+          {{- end }}
+          <a class="icon-btn" href="{{ "contact/" | relURL }}" aria-label="Contact">{{ partial "icon.html" "mail" }}</a>
+        </div>
+      </div>
+      <nav aria-label="Topics">
+        <h2>Topics</h2>
+        <ul>
+          {{- range site.Params.topics }}
+          {{- $c := partial "category.html" .category }}
+          <li><a href="{{ $c.rel }}">{{ .name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          {{- range site.Menus.footer }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} {{ site.Title }}. All rights reserved.</span>
+      <span>Built with <a href="https://gohugo.io/" rel="noopener" target="_blank">Hugo</a>.</span>
+    </div>
+  </div>
+</footer>

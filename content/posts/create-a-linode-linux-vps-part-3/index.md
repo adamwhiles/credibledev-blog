@@ -10,7 +10,7 @@ tags:
   - linux
 authors: 
   - thecd
-description: ""
+description: "Secure your Linode VPS with fail2ban, install a LAMP stack (Apache, MySQL, PHP) and point a Namecheap domain at the server. Part 3 of the series."
 cover:
     image: images/create-a-linode-linux-vps-part-3.png
 url: "/create-a-linode-linux-vps-part-3"

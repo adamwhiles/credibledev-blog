@@ -11,7 +11,7 @@ tags:
   - linux
 authors: 
   - thecd
-description: ""
+description: "Build an interactive menu in Bash with the select statement, the PS3 prompt, case statements and arrays. Part 4 of the beginner's Bash scripting series."
 cover:
     image: images/beginners-guide-to-shell-scripting-part-4.png
 ---

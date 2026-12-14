@@ -1,0 +1,19 @@
+{{- define "main" }}
+<div class="wrap not-found">
+  <p class="code">404</p>
+  <h1>That page doesn't exist</h1>
+  <p>The link may be old or mistyped. Try a search, or start from one of the topics below.</p>
+  <form class="search-box" role="search" action="{{ "search/" | relURL }}" method="get">
+    {{ partial "icon.html" "search" }}
+    <label for="nf-search" class="visually-hidden">Search guides</label>
+    <input id="nf-search" class="input" type="search" name="q" placeholder="Search guides…">
+  </form>
+</div>
+<div class="wrap">
+  <div class="topics" style="margin-top:2.5rem">
+    {{- range site.Params.topics }}{{ $c := partial "category.html" .category }}
+    <a class="topic" href="{{ $c.rel }}"><span class="topic-icon">{{ partial "icon.html" .icon }}</span><h2 style="font-size:1.1rem;margin:0">{{ .name }}</h2><p>{{ .blurb }}</p></a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}

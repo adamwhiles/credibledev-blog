@@ -1,0 +1,15 @@
+{{- /* 16:9 cropped thumbnail for cards. Params: page, sizes, eager */ -}}
+{{- $p := .page }}
+{{- $alt := $p.Params.cover.alt | default $p.Title }}
+{{- $res := "" }}
+{{- with $p.Params.cover.image }}{{ $res = $p.Resources.Get (strings.TrimPrefix "./" .) }}{{ end }}
+{{- $srcset := slice }}{{ $src := "" }}
+{{- with $res }}
+  {{- range slice 480 800 }}
+    {{- with try ($res.Fill (printf "%dx%d Smart webp q72" . (div (mul . 9) 16))) }}{{ if not .Err }}{{ $srcset = $srcset | append (printf "%s %dw" .Value.RelPermalink .Value.Width) }}{{ $src = .Value.RelPermalink }}{{ end }}{{ end }}
+  {{- end }}
+  {{- if not $src }}{{ $src = $res.RelPermalink }}{{ end }}
+{{- end }}
+{{- if $src -}}
+<img src="{{ $src }}"{{ with $srcset }} srcset="{{ delimit . ", " }}"{{ end }} sizes="{{ .sizes | default "(min-width: 980px) 380px, (min-width: 620px) 50vw, 100vw" }}" alt="{{ $alt }}" width="800" height="450"{{ if .eager }} fetchpriority="high" decoding="async"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- end -}}

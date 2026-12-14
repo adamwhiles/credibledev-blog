@@ -1,0 +1,34 @@
+{{- /*
+  Responsive WebP <img> for a page/global image resource.
+  Params: img (Resource), alt, sizes, eager (bool), class, widths (slice), title
+  Falls back to the original file if the image can't be decoded (e.g. WebP saved as .png).
+*/ -}}
+{{- $img := .img }}
+{{- $alt := .alt | default "" }}
+{{- $sizes := .sizes | default "100vw" }}
+{{- $widths := .widths | default (slice 480 800 1200) }}
+{{- $eager := .eager | default false }}
+{{- $processable := in (slice "png" "jpeg" "jpg" "webp" "bmp" "tiff") $img.MediaType.SubType }}
+{{- $srcset := slice }}
+{{- $src := "" }}{{ $w := 0 }}{{ $h := 0 }}
+{{- if $processable }}
+  {{- with try $img.Width }}
+    {{- if not .Err }}
+      {{- $w = $img.Width }}{{ $h = $img.Height }}
+      {{- range $widths }}
+        {{- if lt . $w }}
+          {{- with try ($img.Resize (printf "%dx webp q78" .)) }}{{ if not .Err }}{{ $srcset = $srcset | append (printf "%s %dw" .Value.RelPermalink .Value.Width) }}{{ end }}{{ end }}
+        {{- end }}
+      {{- end }}
+      {{- $maxw := index $widths (sub (len $widths) 1) }}
+      {{- $full := cond (gt $w $maxw) (printf "%dx webp q78" $maxw) "webp q80" }}
+      {{- with try ($img.Process $full) }}{{ if not .Err }}{{ $src = .Value.RelPermalink }}{{ $srcset = $srcset | append (printf "%s %dw" .Value.RelPermalink .Value.Width) }}{{ end }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if not $src }}
+  {{- $src = $img.RelPermalink }}{{ $srcset = slice }}
+  {{- if and (eq $img.MediaType.SubType "gif") (not $w) }}{{ with try $img.Width }}{{ if not .Err }}{{ $w = $img.Width }}{{ $h = $img.Height }}{{ end }}{{ end }}{{ end }}
+{{- end -}}
+<img src="{{ $src }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }}{{ if $eager }} fetchpriority="high" decoding="async"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- /* trailing */ -}}
