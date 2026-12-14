@@ -1,4 +1,4 @@
-{{- /* Post card. Params: page, featured (bool), eager (bool) */ -}}
+{{- /* Post card. Params: page, featured (bool), eager (bool), h (heading level) */ -}}
 {{- $p := .page }}
 <article class="card{{ if .featured }} featured{{ end }}">
   {{- $img := partial "thumb.html" (dict "page" $p "eager" .eager "sizes" (cond .featured "(min-width: 820px) 680px, 100vw" "")) }}
@@ -11,7 +11,8 @@
     {{- with $p.Params.categories }}{{ $c := partial "category.html" (index . 0) }}
     <a class="chip" href="{{ $c.rel }}">{{ $c.name }}</a>
     {{- end }}
-    {{ if .featured }}<h2 class="card-title">{{ else }}<h3 class="card-title">{{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if .featured }}</h2>{{ else }}</h3>{{ end }}
+    {{- $h := .h | default (cond .featured 2 3) }}
+    <h{{ $h }} class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h{{ $h }}>
     <p class="card-summary">{{ $p.Description | default ($p.Summary | plainify | htmlUnescape) | truncate 180 }}</p>
     <div class="meta">
       <span>{{ partial "icon.html" "calendar" }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></span>

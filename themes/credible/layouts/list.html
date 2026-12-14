@@ -12,7 +12,7 @@
   </header>
   <div class="grid">
     {{- range $i, $p := $pg.Pages }}
-    {{ partial "card.html" (dict "page" $p "eager" (and (eq $pg.PageNumber 1) (lt $i 3))) }}
+    {{ partial "card.html" (dict "page" $p "h" 2 "eager" (and (eq $pg.PageNumber 1) (lt $i 3))) }}
     {{- end }}
   </div>
   {{ partial "pagination.html" . }}

@@ -64,7 +64,7 @@
     <p class="count">Page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}</p>
   </header>
   <div class="grid">
-    {{- range $pg.Pages }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+    {{- range $pg.Pages }}{{ partial "card.html" (dict "page" . "h" 2) }}{{ end }}
   </div>
   {{ partial "pagination.html" . }}
 </div>
